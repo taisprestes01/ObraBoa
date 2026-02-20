@@ -7,30 +7,12 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;700;800&display=swap');
   :root {
-    --bg: #080c14;
-    --surface: #0d1320;
-    --surface2: #111827;
-    --border: #1e2d45;
-    --accent: #00d4ff;
-    --accent2: #7c3aed;
-    --accent3: #10b981;
-    --accent4: #f59e0b;
-    --accent5: #ef4444;
-    --text: #e2e8f0;
-    --muted: #64748b;
-    --line: rgba(0,212,255,0.15);
+    --bg: #080c14; --surface: #0d1320; --surface2: #111827; --border: #1e2d45;
+    --accent: #00d4ff; --accent2: #7c3aed; --accent3: #10b981; --accent4: #f59e0b;
+    --accent5: #ef4444; --text: #e2e8f0; --muted: #64748b; --line: rgba(0,212,255,0.15);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Syne', sans-serif;
-    min-height: 100vh;
-    padding: 40px 20px;
-    background-image:
-      radial-gradient(ellipse at 20% 10%, rgba(124,58,237,0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 90%, rgba(0,212,255,0.06) 0%, transparent 50%);
-  }
+  body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; padding: 40px 20px; background-image: radial-gradient(ellipse at 20% 10%, rgba(124,58,237,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 90%, rgba(0,212,255,0.06) 0%, transparent 50%); }
   .page { max-width: 1200px; margin: 0 auto; }
   h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 4px; }
   .subtitle { font-family: 'JetBrains Mono', monospace; font-size: 1.02rem; color: var(--muted); margin-bottom: 40px; letter-spacing: 0.05em; }
@@ -43,25 +25,13 @@
   .block-title .ico { font-size: 1.25rem; }
   .block-desc { font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
   .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-top: 5px; margin-right: 3px; letter-spacing: 0.04em; }
-  .c-cyan  { border-color: rgba(0,212,255,0.4); }
-  .c-cyan .block-title { color: var(--accent); }
-  .c-cyan .tag.pill { background: rgba(0,212,255,0.12); color: var(--accent); }
-  .c-purple { border-color: rgba(124,58,237,0.4); }
-  .c-purple .block-title { color: #a78bfa; }
-  .c-purple .tag.pill { background: rgba(124,58,237,0.12); color: #a78bfa; }
-  .c-green  { border-color: rgba(16,185,129,0.4); }
-  .c-green .block-title { color: var(--accent3); }
-  .c-green .tag.pill { background: rgba(16,185,129,0.12); color: var(--accent3); }
-  .c-amber  { border-color: rgba(245,158,11,0.4); }
-  .c-amber .block-title { color: var(--accent4); }
-  .c-amber .tag.pill { background: rgba(245,158,11,0.12); color: var(--accent4); }
-  .c-red    { border-color: rgba(239,68,68,0.4); }
-  .c-red .block-title { color: var(--accent5); }
-  .c-red .tag.pill { background: rgba(239,68,68,0.12); color: var(--accent5); }
-  .c-white  { border-color: rgba(255,255,255,0.15); }
-  .c-white .block-title { color: #fff; }
-  .c-white .tag.pill { background: rgba(255,255,255,0.08); color: #cbd5e1; }
-  .arrow-row { display: flex; align-items: center; justify-content: center; height: 28px; gap: 8px; position: relative; }
+  .c-cyan { border-color: rgba(0,212,255,0.4); } .c-cyan .block-title { color: var(--accent); } .c-cyan .tag.pill { background: rgba(0,212,255,0.12); color: var(--accent); }
+  .c-purple { border-color: rgba(124,58,237,0.4); } .c-purple .block-title { color: #a78bfa; } .c-purple .tag.pill { background: rgba(124,58,237,0.12); color: #a78bfa; }
+  .c-green { border-color: rgba(16,185,129,0.4); } .c-green .block-title { color: var(--accent3); } .c-green .tag.pill { background: rgba(16,185,129,0.12); color: var(--accent3); }
+  .c-amber { border-color: rgba(245,158,11,0.4); } .c-amber .block-title { color: var(--accent4); } .c-amber .tag.pill { background: rgba(245,158,11,0.12); color: var(--accent4); }
+  .c-red { border-color: rgba(239,68,68,0.4); } .c-red .block-title { color: var(--accent5); } .c-red .tag.pill { background: rgba(239,68,68,0.12); color: var(--accent5); }
+  .c-white { border-color: rgba(255,255,255,0.15); } .c-white .block-title { color: #fff; } .c-white .tag.pill { background: rgba(255,255,255,0.08); color: #cbd5e1; }
+  .arrow-row { display: flex; align-items: center; justify-content: center; height: 28px; gap: 8px; }
   .arrow-down { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; gap: 2px; }
   .arrow-down::after { content: '▼'; color: rgba(0,212,255,0.5); font-size: 0.9rem; }
   .section-divider { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; }
@@ -69,15 +39,14 @@
   .section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; flex: 1; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; flex: 1; }
-  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; flex: 1; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; flex: 1; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; flex: 1; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; flex: 1; }
   .block.wide { background: linear-gradient(135deg, var(--surface) 0%, #0f1c2e 100%); }
-  .worker-inner { display: flex; gap: 8px; margin-top: 8px; }
   .worker-chip { flex: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px; text-align: center; }
   .worker-chip .ico { font-size: 1.4rem; display: block; margin-bottom: 3px; }
   .worker-chip .lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-  .bus-band { background: linear-gradient(90deg, rgba(124,58,237,0.05), rgba(0,212,255,0.08), rgba(124,58,237,0.05)); border: 1px solid rgba(0,212,255,0.2); border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 16px; }
+  .bus-band { background: linear-gradient(90deg,rgba(124,58,237,0.05),rgba(0,212,255,0.08),rgba(124,58,237,0.05)); border: 1px solid rgba(0,212,255,0.2); border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 16px; }
   .bus-band-title { font-size: 1.0rem; font-weight: 700; color: var(--accent); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
   .bus-queues { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
   .queue-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15); color: var(--accent); }
@@ -88,8 +57,54 @@
   .block.c-purple:hover { box-shadow: 0 0 20px rgba(124,58,237,0.1); }
   .block.c-green:hover { box-shadow: 0 0 20px rgba(16,185,129,0.1); }
   .block.c-amber:hover { box-shadow: 0 0 20px rgba(245,158,11,0.1); }
-  .connector { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 30px; color: rgba(0,212,255,0.3); font-size: 0.9rem; gap: 1px; flex-shrink: 0; }
-  .arrow-v { color: rgba(0,212,255,0.4); font-size: 1.0rem; text-align: center; }
+  .pipeline-wrap { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+  .pipeline-arrow { color: rgba(0,212,255,0.4); font-size: 1.1rem; }
+
+  @media (max-width: 900px) {
+    body { padding: 24px 14px; }
+    h1 { font-size: 1.4rem; }
+    .subtitle { font-size: 0.78rem; margin-bottom: 24px; }
+    .layer-label { font-size: 0.65rem; min-width: 16px; }
+    .block-title { font-size: 0.88rem; }
+    .block-desc { font-size: 0.78rem; }
+    .tag { font-size: 0.68rem; }
+    .grid-4 { grid-template-columns: repeat(2,1fr); }
+    .grid-5 { grid-template-columns: repeat(2,1fr); }
+    .grid-6 { grid-template-columns: repeat(3,1fr); }
+    .bus-band { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .bus-band-title { font-size: 0.88rem; }
+    .queue-chip { font-size: 0.68rem; }
+    .section-divider span { font-size: 0.68rem; letter-spacing: 0.06em; }
+    .worker-chip .lbl { font-size: 0.7rem; }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 16px 10px; }
+    h1 { font-size: 1.15rem; }
+    .subtitle { font-size: 0.65rem; margin-bottom: 18px; word-break: break-all; }
+    .layer-label { display: none; }
+    .block { padding: 12px 12px; }
+    .block-title { font-size: 0.82rem; }
+    .block-title .ico { font-size: 1rem; }
+    .block-desc { font-size: 0.72rem; }
+    .tag { font-size: 0.62rem; padding: 2px 5px; }
+    .grid-2, .grid-3, .grid-4, .grid-5, .grid-6 { grid-template-columns: 1fr; }
+    .section-divider span { font-size: 0.6rem; letter-spacing: 0.04em; white-space: normal; text-align: center; }
+    .bus-band { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px; }
+    .bus-band-title { font-size: 0.82rem; }
+    .queue-chip { font-size: 0.6rem; padding: 2px 6px; }
+    .arrow-down { font-size: 0.68rem; }
+    .arrow-down::after { font-size: 0.72rem; }
+    .pipeline-wrap { flex-direction: column; align-items: stretch; gap: 6px; }
+    .pipeline-arrow { text-align: center; transform: rotate(90deg); }
+    .worker-chip { padding: 10px; }
+    .worker-chip .ico { font-size: 1.2rem; }
+    .worker-chip .lbl { font-size: 0.68rem; }
+    .aks-wrapper { padding: 10px 8px !important; }
+    .legend { gap: 12px; }
+    .legend-item { font-size: 0.7rem; }
+    .legend-footer { margin-left: 0 !important; font-size: 0.65rem !important; width: 100%; margin-top: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -102,11 +117,8 @@
       <div class="layer-label">entrada</div>
       <div class="block c-white wide" style="flex:1">
         <div class="block-title"><span class="ico">🖥️</span> Clientes</div>
-        <div style="display:flex; gap:10px; margin-top:8px">
-          <div class="worker-chip" style="flex:1">
-            <span class="ico">🌐</span>
-            <div class="lbl">Web App<br/>Vue.js</div>
-          </div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <div class="worker-chip" style="flex:1"><span class="ico">🌐</span><div class="lbl">Web App<br/>Vue.js</div></div>
         </div>
       </div>
     </div>
@@ -126,15 +138,12 @@
       <div class="block c-cyan" style="flex:1">
         <div class="block-title"><span class="ico">🚦</span> Azure API Management — APIM</div>
         <div class="block-desc">Recepcionista inteligente · Verifica JWT (crachá digital do usuário) · Identifica qual empresa está chamando (Tenant Resolution) · Rate Limiting por plano · Roteia para o microserviço correto</div>
-        <span class="tag pill">Rate Limiting</span>
-        <span class="tag pill">Auth JWT</span>
-        <span class="tag pill">Tenant Resolution</span>
-        <span class="tag pill">Routing</span>
+        <span class="tag pill">Rate Limiting</span><span class="tag pill">Auth JWT</span><span class="tag pill">Tenant Resolution</span><span class="tag pill">Routing</span>
       </div>
     </div>
     <div class="arrow-row"><div class="arrow-down">requisições autenticadas e roteadas</div></div>
     <div class="section-divider"><span>AKS — Azure Kubernetes Service · gerenciador de serviços</span></div>
-    <div style="border:1px solid rgba(0,212,255,0.12); border-radius:12px; padding:14px; background:rgba(0,212,255,0.02);">
+    <div class="aks-wrapper" style="border:1px solid rgba(0,212,255,0.12);border-radius:12px;padding:14px;background:rgba(0,212,255,0.02);">
       <div class="section-divider"><span>microserviços de produto</span></div>
       <div class="grid-4">
         <div class="block c-purple"><div class="block-title"><span class="ico">🔐</span> Identity Service</div><div class="block-desc">Usuários, empresas, roles, autenticação. Integra com Azure AD B2C</div></div>
@@ -168,18 +177,11 @@
     <div class="section-divider"><span>mensageria</span></div>
     <div class="row">
       <div class="layer-label">bus</div>
-      <div style="flex:1; display:flex; flex-direction:column; gap:10px">
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px">
         <div class="bus-band">
           <div class="bus-band-title"><span>📨</span> Azure Service Bus</div>
           <div class="bus-queues">
-            <span class="queue-chip">checklist.events</span>
-            <span class="queue-chip">project.events</span>
-            <span class="queue-chip">ai.jobs</span>
-            <span class="queue-chip">export.jobs</span>
-            <span class="queue-chip">gamification.events</span>
-            <span class="queue-chip">notification.events</span>
-            <span class="queue-chip">visual.jobs</span>
-            <span class="queue-chip">billing.commands</span>
+            <span class="queue-chip">checklist.events</span><span class="queue-chip">project.events</span><span class="queue-chip">ai.jobs</span><span class="queue-chip">export.jobs</span><span class="queue-chip">gamification.events</span><span class="queue-chip">notification.events</span><span class="queue-chip">visual.jobs</span><span class="queue-chip">billing.commands</span>
           </div>
         </div>
         <div class="bus-band" style="background:linear-gradient(90deg,rgba(245,158,11,0.04),rgba(239,68,68,0.06),rgba(245,158,11,0.04));border-color:rgba(245,158,11,0.2);">
@@ -232,18 +234,18 @@
       <div class="layer-label">deploy</div>
       <div class="block c-white wide" style="flex:1">
         <div class="block-title"><span class="ico">🚀</span> Pipeline de Deploy — Automático</div>
-        <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap">
+        <div class="pipeline-wrap">
           <div class="worker-chip"><span class="ico">👨‍💻</span><div class="lbl">Dev faz<br/>git push</div></div>
-          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
+          <div class="pipeline-arrow">→</div>
           <div class="worker-chip"><span class="ico">⚙️</span><div class="lbl">Azure DevOps<br/>testa + compila</div></div>
-          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
-          <div class="worker-chip"><span class="ico">📦</span><div class="lbl">ACR<br/>guarda imagem Docker</div></div>
-          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="worker-chip"><span class="ico">📦</span><div class="lbl">ACR<br/>imagem Docker</div></div>
+          <div class="pipeline-arrow">→</div>
           <div class="worker-chip"><span class="ico">🔄</span><div class="lbl">ArgoCD<br/>detecta mudança</div></div>
-          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
-          <div class="worker-chip"><span class="ico">☸️</span><div class="lbl">AKS<br/>atualiza todos os tenants</div></div>
-          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
-          <div class="worker-chip"><span class="ico">🌍</span><div class="lbl">Terraform<br/>provisiona nova infra</div></div>
+          <div class="pipeline-arrow">→</div>
+          <div class="worker-chip"><span class="ico">☸️</span><div class="lbl">AKS<br/>atualiza tenants</div></div>
+          <div class="pipeline-arrow">→</div>
+          <div class="worker-chip"><span class="ico">🌍</span><div class="lbl">Terraform<br/>nova infra</div></div>
         </div>
       </div>
     </div>
@@ -255,7 +257,7 @@
     <div class="legend-item"><div class="legend-dot" style="background:var(--accent5)"></div> Segurança & Proteção</div>
     <div class="legend-item"><div class="legend-dot" style="background:var(--accent3)"></div> Billing & Observabilidade</div>
     <div class="legend-item"><div class="legend-dot" style="background:#64748b"></div> CI/CD & DevOps</div>
-    <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--muted)">AZURE · .NET 9 · MULTI-TENANCY · WHITE-LABEL</div>
+    <div class="legend-footer" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--muted)">AZURE · .NET 9 · MULTI-TENANCY · WHITE-LABEL</div>
   </div>
 </div>
 </body>
