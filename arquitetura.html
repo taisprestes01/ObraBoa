@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitetura de Microserviços — Plataforma White-Label</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;700;800&display=swap');
+  :root {
+    --bg: #080c14;
+    --surface: #0d1320;
+    --surface2: #111827;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --line: rgba(0,212,255,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(124,58,237,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(0,212,255,0.06) 0%, transparent 50%);
+  }
+  .page { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 4px; }
+  .subtitle { font-family: 'JetBrains Mono', monospace; font-size: 1.02rem; color: var(--muted); margin-bottom: 40px; letter-spacing: 0.05em; }
+  .arch { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; gap: 10px; align-items: stretch; }
+  .layer-label { writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; padding: 0 4px; display: flex; align-items: center; min-width: 20px; }
+  .block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; flex: 1; position: relative; transition: border-color 0.2s, transform 0.2s; }
+  .block:hover { transform: translateY(-2px); border-color: rgba(0,212,255,0.3); }
+  .block-title { font-size: 1.02rem; font-weight: 700; letter-spacing: 0.04em; color: #fff; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .block-title .ico { font-size: 1.25rem; }
+  .block-desc { font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-top: 5px; margin-right: 3px; letter-spacing: 0.04em; }
+  .c-cyan  { border-color: rgba(0,212,255,0.4); }
+  .c-cyan .block-title { color: var(--accent); }
+  .c-cyan .tag.pill { background: rgba(0,212,255,0.12); color: var(--accent); }
+  .c-purple { border-color: rgba(124,58,237,0.4); }
+  .c-purple .block-title { color: #a78bfa; }
+  .c-purple .tag.pill { background: rgba(124,58,237,0.12); color: #a78bfa; }
+  .c-green  { border-color: rgba(16,185,129,0.4); }
+  .c-green .block-title { color: var(--accent3); }
+  .c-green .tag.pill { background: rgba(16,185,129,0.12); color: var(--accent3); }
+  .c-amber  { border-color: rgba(245,158,11,0.4); }
+  .c-amber .block-title { color: var(--accent4); }
+  .c-amber .tag.pill { background: rgba(245,158,11,0.12); color: var(--accent4); }
+  .c-red    { border-color: rgba(239,68,68,0.4); }
+  .c-red .block-title { color: var(--accent5); }
+  .c-red .tag.pill { background: rgba(239,68,68,0.12); color: var(--accent5); }
+  .c-white  { border-color: rgba(255,255,255,0.15); }
+  .c-white .block-title { color: #fff; }
+  .c-white .tag.pill { background: rgba(255,255,255,0.08); color: #cbd5e1; }
+  .arrow-row { display: flex; align-items: center; justify-content: center; height: 28px; gap: 8px; position: relative; }
+  .arrow-down { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; gap: 2px; }
+  .arrow-down::after { content: '▼'; color: rgba(0,212,255,0.5); font-size: 0.9rem; }
+  .section-divider { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; }
+  .section-divider span { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
+  .section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; flex: 1; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; flex: 1; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; flex: 1; }
+  .block.wide { background: linear-gradient(135deg, var(--surface) 0%, #0f1c2e 100%); }
+  .worker-inner { display: flex; gap: 8px; margin-top: 8px; }
+  .worker-chip { flex: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px; text-align: center; }
+  .worker-chip .ico { font-size: 1.4rem; display: block; margin-bottom: 3px; }
+  .worker-chip .lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  .bus-band { background: linear-gradient(90deg, rgba(124,58,237,0.05), rgba(0,212,255,0.08), rgba(124,58,237,0.05)); border: 1px solid rgba(0,212,255,0.2); border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 16px; }
+  .bus-band-title { font-size: 1.0rem; font-weight: 700; color: var(--accent); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  .bus-queues { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+  .queue-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15); color: var(--accent); }
+  .legend { display: flex; gap: 20px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .block.c-cyan:hover { box-shadow: 0 0 20px rgba(0,212,255,0.1); }
+  .block.c-purple:hover { box-shadow: 0 0 20px rgba(124,58,237,0.1); }
+  .block.c-green:hover { box-shadow: 0 0 20px rgba(16,185,129,0.1); }
+  .block.c-amber:hover { box-shadow: 0 0 20px rgba(245,158,11,0.1); }
+  .connector { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 30px; color: rgba(0,212,255,0.3); font-size: 0.9rem; gap: 1px; flex-shrink: 0; }
+  .arrow-v { color: rgba(0,212,255,0.4); font-size: 1.0rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Arquitetura de Microserviços</h1>
+  <p class="subtitle">// WHITE-LABEL PLATFORM · AZURE · .NET 9 · MULTI-TENANCY</p>
+  <div class="arch">
+    <div class="section-divider"><span>clientes</span></div>
+    <div class="row">
+      <div class="layer-label">entrada</div>
+      <div class="block c-white wide" style="flex:1">
+        <div class="block-title"><span class="ico">🖥️</span> Clientes</div>
+        <div style="display:flex; gap:10px; margin-top:8px">
+          <div class="worker-chip" style="flex:1">
+            <span class="ico">🌐</span>
+            <div class="lbl">Web App<br/>Vue.js</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-row"><div class="arrow-down">HTTPS</div></div>
+    <div class="row">
+      <div class="layer-label">proteção</div>
+      <div class="block c-red" style="flex:1">
+        <div class="block-title"><span class="ico">🛡️</span> Azure Front Door + WAF</div>
+        <div class="block-desc">Porta de entrada global · Proteção DDoS · CDN (cache de arquivos estáticos) · SSL/TLS · Geo-routing (direciona para servidor mais próximo)</div>
+        <span class="tag pill">WAF = firewall contra ataques</span>
+        <span class="tag pill">CDN = arquivos estáticos distribuídos</span>
+      </div>
+    </div>
+    <div class="arrow-row"><div class="arrow-down">todas as requisições</div></div>
+    <div class="row">
+      <div class="layer-label">gateway</div>
+      <div class="block c-cyan" style="flex:1">
+        <div class="block-title"><span class="ico">🚦</span> Azure API Management — APIM</div>
+        <div class="block-desc">Recepcionista inteligente · Verifica JWT (crachá digital do usuário) · Identifica qual empresa está chamando (Tenant Resolution) · Rate Limiting por plano · Roteia para o microserviço correto</div>
+        <span class="tag pill">Rate Limiting</span>
+        <span class="tag pill">Auth JWT</span>
+        <span class="tag pill">Tenant Resolution</span>
+        <span class="tag pill">Routing</span>
+      </div>
+    </div>
+    <div class="arrow-row"><div class="arrow-down">requisições autenticadas e roteadas</div></div>
+    <div class="section-divider"><span>AKS — Azure Kubernetes Service · gerenciador de serviços</span></div>
+    <div style="border:1px solid rgba(0,212,255,0.12); border-radius:12px; padding:14px; background:rgba(0,212,255,0.02);">
+      <div class="section-divider"><span>microserviços de produto</span></div>
+      <div class="grid-4">
+        <div class="block c-purple"><div class="block-title"><span class="ico">🔐</span> Identity Service</div><div class="block-desc">Usuários, empresas, roles, autenticação. Integra com Azure AD B2C</div></div>
+        <div class="block c-purple"><div class="block-title"><span class="ico">🏢</span> Tenant Service</div><div class="block-desc">Config white-label por empresa. Branding, planos, domínios customizados</div></div>
+        <div class="block c-purple"><div class="block-title"><span class="ico">📋</span> CheckList Service</div><div class="block-desc">Listas, itens, categorias, templates. CRUD completo</div></div>
+        <div class="block c-purple"><div class="block-title"><span class="ico">📅</span> Schedule Service</div><div class="block-desc">Cronograma de serviços, etapas, responsáveis, prazos</div></div>
+      </div>
+      <div style="height:8px"></div>
+      <div class="grid-4">
+        <div class="block c-purple"><div class="block-title"><span class="ico">📄</span> Report Service</div><div class="block-desc">Relatório de obra. Agrega dados de outros serviços via CQRS</div></div>
+        <div class="block c-purple"><div class="block-title"><span class="ico">📁</span> Document Organizer</div><div class="block-desc">Upload, categorização e busca de documentos</div></div>
+        <div class="block c-purple"><div class="block-title"><span class="ico">🏗️</span> Project Organizer</div><div class="block-desc">Projetos com QR Code, fases, tarefas</div></div>
+        <div class="block c-purple"><div class="block-title"><span class="ico">📚</span> Reference Notebook</div><div class="block-desc">Caderno de referências técnicas, links e anotações</div></div>
+      </div>
+      <div style="height:8px"></div>
+      <div class="grid-4">
+        <div class="block c-purple"><div class="block-title"><span class="ico">🛒</span> Shopping Service</div><div class="block-desc">Compras e dossiês, lista de materiais, fornecedores</div></div>
+        <div class="block c-purple"><div class="block-title"><span class="ico">🎨</span> Visual Communicator</div><div class="block-desc">Fachada para criação de placas e logos. Delega ao AI Worker</div></div>
+        <div class="block c-green"><div class="block-title"><span class="ico">🎮</span> Gamification Service</div><div class="block-desc">100% event-driven. Pontos, badges, níveis. Nunca chamado diretamente</div></div>
+        <div class="block c-green"><div class="block-title"><span class="ico">🔔</span> Notification Service</div><div class="block-desc">Push (FCM), e-mail (SendGrid), in-app (SignalR)</div></div>
+      </div>
+      <div class="section-divider" style="margin-top:14px"><span>workers assíncronos — escalam via KEDA por tamanho de fila</span></div>
+      <div class="grid-4">
+        <div class="block c-amber"><div class="block-title"><span class="ico">🤖</span> AI Worker</div><div class="block-desc">Consome fila de jobs de IA. Chama Azure OpenAI (GPT-4, DALL-E). Nunca bloqueia o usuário</div><span class="tag pill">Azure OpenAI</span></div>
+        <div class="block c-amber"><div class="block-title"><span class="ico">📤</span> Export Worker</div><div class="block-desc">Gera PDFs e Excels em background. QuestPDF + ClosedXML</div><span class="tag pill">QuestPDF</span><span class="tag pill">ClosedXML</span></div>
+        <div class="block c-amber"><div class="block-title"><span class="ico">📏</span> Metering Worker</div><div class="block-desc">Consome todos os eventos de uso do Event Hubs e acumula no banco de billing</div><span class="tag pill">Event Hubs consumer</span></div>
+        <div class="block c-amber"><div class="block-title"><span class="ico">🏭</span> Provisioning Worker</div><div class="block-desc">Cria infra de nova empresa automaticamente via Terraform quando contrato é fechado</div><span class="tag pill">Terraform</span></div>
+      </div>
+    </div>
+    <div class="arrow-row"><div class="arrow-down">eventos e comandos assíncronos</div></div>
+    <div class="section-divider"><span>mensageria</span></div>
+    <div class="row">
+      <div class="layer-label">bus</div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:10px">
+        <div class="bus-band">
+          <div class="bus-band-title"><span>📨</span> Azure Service Bus</div>
+          <div class="bus-queues">
+            <span class="queue-chip">checklist.events</span>
+            <span class="queue-chip">project.events</span>
+            <span class="queue-chip">ai.jobs</span>
+            <span class="queue-chip">export.jobs</span>
+            <span class="queue-chip">gamification.events</span>
+            <span class="queue-chip">notification.events</span>
+            <span class="queue-chip">visual.jobs</span>
+            <span class="queue-chip">billing.commands</span>
+          </div>
+        </div>
+        <div class="bus-band" style="background:linear-gradient(90deg,rgba(245,158,11,0.04),rgba(239,68,68,0.06),rgba(245,158,11,0.04));border-color:rgba(245,158,11,0.2);">
+          <div class="bus-band-title" style="color:var(--accent4)"><span>⚡</span> Azure Event Hubs</div>
+          <div class="bus-queues">
+            <span class="queue-chip" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);color:var(--accent4)">usage.ai_request</span>
+            <span class="queue-chip" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);color:var(--accent4)">usage.export</span>
+            <span class="queue-chip" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);color:var(--accent4)">usage.storage</span>
+            <span class="queue-chip" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);color:var(--accent4)">usage.active_users</span>
+            <span class="queue-chip" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);color:var(--accent4)">alto volume · millions/dia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-row"><div class="arrow-down">dados e armazenamento</div></div>
+    <div class="section-divider"><span>camada de dados</span></div>
+    <div class="row">
+      <div class="layer-label">dados</div>
+      <div class="grid-5" style="flex:1">
+        <div class="block c-cyan"><div class="block-title"><span class="ico">🐘</span> Azure PostgreSQL</div><div class="block-desc">Banco relacional. Um banco por microserviço. TimescaleDB para séries temporais do Metering</div><span class="tag pill">Flexible Server</span><span class="tag pill">TimescaleDB</span></div>
+        <div class="block c-cyan"><div class="block-title"><span class="ico">⚡</span> Azure Redis</div><div class="block-desc">Cache em memória. Branding por tenant, sessões de usuário, scores de gamificação em tempo real</div><span class="tag pill">Cache for Redis</span></div>
+        <div class="block c-cyan"><div class="block-title"><span class="ico">🍃</span> Cosmos DB</div><div class="block-desc">Banco de documentos flexíveis. Caderno de referências, views do Report Service</div><span class="tag pill">MongoDB API</span></div>
+        <div class="block c-cyan"><div class="block-title"><span class="ico">📦</span> Azure Blob Storage</div><div class="block-desc">Arquivos: PDFs exportados, imagens de IA, logos, placas, QR Codes, documentos dos usuários</div><span class="tag pill">ilimitado · barato</span></div>
+        <div class="block c-cyan"><div class="block-title"><span class="ico">🔍</span> Azure AI Search</div><div class="block-desc">Busca full-text em documentos, referências e projetos</div><span class="tag pill">Elasticsearch gerenciado</span></div>
+      </div>
+    </div>
+    <div class="section-divider"><span>identidade · segurança · billing</span></div>
+    <div class="row">
+      <div class="layer-label">seg.</div>
+      <div class="grid-5" style="flex:1">
+        <div class="block c-red"><div class="block-title"><span class="ico">🔐</span> Azure AD B2C</div><div class="block-desc">Login, criação de conta, 2FA, OAuth. Emite o JWT com TenantId + Role</div></div>
+        <div class="block c-red"><div class="block-title"><span class="ico">🔑</span> Azure Key Vault</div><div class="block-desc">Cofre de segredos. Senhas de banco, chaves de API, certificados. Nada no código</div></div>
+        <div class="block c-green"><div class="block-title"><span class="ico">💳</span> Billing Service</div><div class="block-desc">Calcula fatura por uso. Planos + excedente. Integra com Stripe / Asaas para cobrança</div><span class="tag pill">Metering → Fatura</span></div>
+        <div class="block c-green"><div class="block-title"><span class="ico">💰</span> Azure Cost Mgmt</div><div class="block-desc">Rastreia custo real de infra por empresa via tags. Você sabe quanto cada cliente custa</div><span class="tag pill">tags por TenantId</span></div>
+        <div class="block c-green"><div class="block-title"><span class="ico">💸</span> Stripe / Asaas</div><div class="block-desc">Processadora de pagamento recorrente. Cobra mensalidade + excedente automaticamente</div></div>
+      </div>
+    </div>
+    <div class="section-divider"><span>observabilidade — você enxerga tudo em tempo real</span></div>
+    <div class="row">
+      <div class="layer-label">obs.</div>
+      <div class="grid-4" style="flex:1">
+        <div class="block c-white"><div class="block-title"><span class="ico">🔎</span> Application Insights</div><div class="block-desc">Traces distribuídos. Caminho completo de cada requisição passando por todos os serviços</div></div>
+        <div class="block c-white"><div class="block-title"><span class="ico">📊</span> Azure Grafana</div><div class="block-desc">Dashboards visuais de CPU, memória, filas, erros, tempo de resposta por serviço</div></div>
+        <div class="block c-white"><div class="block-title"><span class="ico">📋</span> Log Analytics</div><div class="block-desc">Todos os logs de todos os serviços em um único lugar. Query centralizada</div></div>
+        <div class="block c-white"><div class="block-title"><span class="ico">🚨</span> Azure Monitor Alerts</div><div class="block-desc">Alertas automáticos. Fila crescendo? Erro acima do normal? Você é notificado na hora</div></div>
+      </div>
+    </div>
+    <div class="section-divider"><span>ci/cd — do código para produção</span></div>
+    <div class="row">
+      <div class="layer-label">deploy</div>
+      <div class="block c-white wide" style="flex:1">
+        <div class="block-title"><span class="ico">🚀</span> Pipeline de Deploy — Automático</div>
+        <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap">
+          <div class="worker-chip"><span class="ico">👨‍💻</span><div class="lbl">Dev faz<br/>git push</div></div>
+          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
+          <div class="worker-chip"><span class="ico">⚙️</span><div class="lbl">Azure DevOps<br/>testa + compila</div></div>
+          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
+          <div class="worker-chip"><span class="ico">📦</span><div class="lbl">ACR<br/>guarda imagem Docker</div></div>
+          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
+          <div class="worker-chip"><span class="ico">🔄</span><div class="lbl">ArgoCD<br/>detecta mudança</div></div>
+          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
+          <div class="worker-chip"><span class="ico">☸️</span><div class="lbl">AKS<br/>atualiza todos os tenants</div></div>
+          <div style="color:rgba(0,212,255,0.4);font-size:1.1rem">→</div>
+          <div class="worker-chip"><span class="ico">🌍</span><div class="lbl">Terraform<br/>provisiona nova infra</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div> Microserviços de Produto</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent4)"></div> Workers Assíncronos (KEDA)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Dados & Cache</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent5)"></div> Segurança & Proteção</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent3)"></div> Billing & Observabilidade</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#64748b"></div> CI/CD & DevOps</div>
+    <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--muted)">AZURE · .NET 9 · MULTI-TENANCY · WHITE-LABEL</div>
+  </div>
+</div>
+</body>
+</html>
